@@ -117,7 +117,11 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-4 bg-gray-800/65 backdrop-blur-sm
+             p-5 sm:p-6 rounded-xl shadow-lg text-white"
+      >
 
         {/* Honeypot field */}
         <div
@@ -157,7 +161,7 @@ export default function ContactPage() {
             name="name"
             type="text"
             placeholder="Your name"
-            className="w-full border p-3 rounded text-base"
+            className="w-full border p-3 rounded text-base bg-white/95 text-gray-900"
             required
             maxLength={120}
             autoComplete="name"
@@ -180,7 +184,7 @@ export default function ContactPage() {
             name="email"
             type="email"
             placeholder="Your email address"
-            className="w-full border p-3 rounded text-base"
+            className="w-full border p-3 rounded text-base bg-white/95 text-gray-900"
             required
             maxLength={254}
             autoComplete="email"
@@ -248,7 +252,7 @@ export default function ContactPage() {
         <div>
           <label
             htmlFor="message"
-            className="block font-medium mb-1"
+            className="block font-medium mb-1 bg-white/95 text-gray-900"
           >
             {form.category === "supplier"
               ? "Tell us about your capabilities"
@@ -276,7 +280,7 @@ export default function ContactPage() {
           />
         </div>
 
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-200">
           For supplier and sales inquiries, please select
           the appropriate inquiry type above.
         </p>
