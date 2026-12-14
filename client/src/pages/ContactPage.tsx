@@ -119,7 +119,7 @@ export default function ContactPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 bg-gray-800/65 backdrop-blur-sm
+        className="space-y-4 bg-[#164E63]/75 backdrop-blur-sm
              p-5 sm:p-6 rounded-xl shadow-lg text-white"
       >
 
@@ -287,7 +287,9 @@ export default function ContactPage() {
 
         <button
           type="submit"
-          className="w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded text-base hover:bg-blue-700 transition disabled:opacity-50"
+          className="w-full sm:w-auto bg-teal-600 hover:bg-teal-700
+           text-white px-6 py-3 rounded text-base
+           transition disabled:opacity-50"
           disabled={status === "loading"}
         >
           {status === "loading"
