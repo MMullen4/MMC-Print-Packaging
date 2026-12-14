@@ -252,13 +252,13 @@ export default function ContactPage() {
         <div>
           <label
             htmlFor="message"
-            className="block font-medium mb-1 bg-white/95 text-gray-900"
+            className="block font-medium mb-1 bg-blue/95 text-gray-900"
           >
             {form.category === "supplier"
               ? "Tell us about your capabilities"
               : form.category === "sales"
                 ? "Describe your product or service"
-                : "Tell us about your project"}
+                : " Tell us about your project"}
           </label>
 
           <textarea
