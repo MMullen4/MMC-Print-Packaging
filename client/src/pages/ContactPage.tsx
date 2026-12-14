@@ -1,23 +1,39 @@
 import { useState } from "react";
 import SEO from "../components/SEO";
 
-const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+const API_URL = (import.meta.env.VITE_API_URL ?? "").replace(
+  /\/+$/,
+  ""
+);
+
+const initialForm = {
+  name: "",
+  email: "",
+  message: "",
+  website: "",
+  category: "",
+};
 
 export default function ContactPage() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-    website: "",
-  });
+  const [form, setForm] = useState(initialForm);
+
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<
+      HTMLInputElement |
+      HTMLTextAreaElement |
+      HTMLSelectElement
+    >
   ) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setForm(previous => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -25,16 +41,23 @@ export default function ContactPage() {
     setStatus("loading");
 
     try {
-      // sends the contact form data to backend API
       const res = await fetch(`${API_URL}/contact`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(form),
       });
 
-      if (!res.ok) throw new Error("Failed to send message");
+      const result = await res.json();
+
+      if (!res.ok || !result.success) {
+        throw new Error("Failed to send message");
+      }
+
       setStatus("success");
-      setForm({ name: "", email: "", message: "", website: "" });
+      setForm(initialForm);
+
     } catch (err) {
       console.error("Error sending contact form:", err);
       setStatus("error");
@@ -43,23 +66,35 @@ export default function ContactPage() {
 
   return (
     <div className="relative px-4 py-8 sm:p-8 max-w-xl mx-auto">
+
       <SEO
         title="Contact MMC Print & Packaging | Start Your Project"
         description="Contact MMC Print & Packaging to discuss your next printing, packaging, label, display or large-format graphics project."
         path="/contact"
       />
+
       <div
         className="fixed inset-0 bg-cover bg-center opacity-20 -z-10"
-        style={{ backgroundImage: "url('/assets/specialty packaging.avif')" }}
+        style={{
+          backgroundImage: "url('/assets/specialty packaging.avif')",
+        }}
       />
+
       <img
         src="/assets/Direct Mail2.avif"
         alt="Direct Mail Example"
         className="w-full mb-6 rounded-lg shadow-lg"
       />
-      <h2 className="text-2xl sm:text-3xl font-semibold mb-6 text-center">
-        Contact Us
+
+      <h2 className="text-2xl sm:text-3xl font-semibold mb-3 text-center">
+        Start Your Next Project
       </h2>
+
+      <p className="text-center text-gray-600 mb-6">
+        Tell us a little about your project. We'll help you
+        find the right print or packaging solution.
+      </p>
+
       <div className="mb-6 text-center space-y-2">
         <p className="text-base sm:text-lg">
           <span className="font-semibold">Email:</span>{" "}
@@ -70,15 +105,21 @@ export default function ContactPage() {
             matt@mmcprintpackaging.com
           </a>
         </p>
+
         <p className="text-base sm:text-lg">
           <span className="font-semibold">Phone:</span>{" "}
-          <a href="tel:+16268182525" className="text-blue-600 hover:underline">
+          <a
+            href="tel:+16268182525"
+            className="text-blue-600 hover:underline"
+          >
             (626) 818-2525
           </a>
         </p>
       </div>
+
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Honeypot field - hidden from real users */}
+
+        {/* Honeypot field */}
         <div
           aria-hidden="true"
           style={{
@@ -102,51 +143,168 @@ export default function ContactPage() {
           />
         </div>
 
-        <input
-          name="name"
-          type="text"
-          placeholder="Name"
-          className="w-full border p-3 rounded text-base"
-          required
-          onChange={handleChange}
-          value={form.name}
-        />
+        {/* Name */}
+        <div>
+          <label
+            htmlFor="name"
+            className="block font-medium mb-1"
+          >
+            Name
+          </label>
 
-        <input
-          name="email"
-          type="email"
-          placeholder="Email"
-          className="w-full border p-3 rounded text-base"
-          required
-          onChange={handleChange}
-          value={form.email}
-        />
+          <input
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Your name"
+            className="w-full border p-3 rounded text-base"
+            required
+            maxLength={120}
+            autoComplete="name"
+            onChange={handleChange}
+            value={form.name}
+          />
+        </div>
 
-        <textarea
-          name="message"
-          placeholder="Message"
-          className="w-full border p-3 rounded text-base h-32"
-          required
-          onChange={handleChange}
-          value={form.message}
-        />
+        {/* Email */}
+        <div>
+          <label
+            htmlFor="email"
+            className="block font-medium mb-1"
+          >
+            Email
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Your email address"
+            className="w-full border p-3 rounded text-base"
+            required
+            maxLength={254}
+            autoComplete="email"
+            onChange={handleChange}
+            value={form.email}
+          />
+        </div>
+
+        {/* Project Category */}
+        <div>
+          <label
+            htmlFor="category"
+            className="block font-medium mb-1"
+          >
+            How can we help you?
+          </label>
+
+          <select
+            id="category"
+            name="category"
+            value={form.category}
+            onChange={handleChange}
+            required
+            className="w-full border p-3 rounded text-base bg-white text-gray-900"
+          >
+            <option value="" disabled>
+              Select an inquiry type
+            </option>
+
+            <option value="packaging">
+              Structural & Folding-Carton Packaging
+            </option>
+
+            <option value="print">
+              Print Marketing & Direct Mail
+            </option>
+
+            <option value="labels">
+              Labels & Specialty Printing
+            </option>
+
+            <option value="displays">
+              Displays & Large-Format Graphics
+            </option>
+
+            <option value="promotional">
+              Promotional Products
+            </option>
+
+            <option value="general">
+              General Inquiry / Not Sure Yet
+            </option>
+
+            <option value="supplier">
+              Supplier / Business Partnership
+            </option>
+
+            <option value="sales">
+              Sales / Services Solicitation
+            </option>
+          </select>
+        </div>
+
+        {/* Message */}
+        <div>
+          <label
+            htmlFor="message"
+            className="block font-medium mb-1"
+          >
+            {form.category === "supplier"
+              ? "Tell us about your capabilities"
+              : form.category === "sales"
+                ? "Describe your product or service"
+                : "Tell us about your project"}
+          </label>
+
+          <textarea
+            id="message"
+            name="message"
+            placeholder={
+              form.category === "supplier"
+                ? "Production capabilities, equipment and trade services..."
+                : form.category === "sales"
+                  ? "Describe your offering..."
+                  : "Project description, estimated quantities, timing or questions..."
+            }
+            className="w-full border p-3 rounded text-base h-40"
+            required
+            minLength={10}
+            maxLength={5000}
+            onChange={handleChange}
+            value={form.message}
+          />
+        </div>
+
+        <p className="text-sm text-gray-500">
+          For supplier and sales inquiries, please select
+          the appropriate inquiry type above.
+        </p>
 
         <button
           type="submit"
-          className="w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded text-base hover:bg-blue-700 transition"
+          className="w-full sm:w-auto bg-blue-600 text-white px-6 py-3 rounded text-base hover:bg-blue-700 transition disabled:opacity-50"
           disabled={status === "loading"}
         >
-          {status === "loading" ? "Sending..." : "Send Message"}
+          {status === "loading"
+            ? "Sending..."
+            : "Send Message"}
         </button>
       </form>
-      {status === "success" && (
-        <p className="text-green-600 mt-4">Thanks! We'll be in touch.</p>
-      )}
-      {status === "error" && (
-        <p className="text-red-600 mt-4">
-          Something went wrong. Please try again.
-        </p>
-      )}
+
+      <div aria-live="polite">
+        {status === "success" && (
+          <p className="text-green-600 mt-4">
+            Thanks! We'll be in touch.
+          </p>
+        )}
+
+        {status === "error" && (
+          <p className="text-red-600 mt-4">
+            Something went wrong. Please try again.
+          </p>
+        )}
+      </div>
     </div>
   );
 }
