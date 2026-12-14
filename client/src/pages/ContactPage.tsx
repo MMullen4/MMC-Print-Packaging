@@ -208,7 +208,7 @@ export default function ContactPage() {
             value={form.category}
             onChange={handleChange}
             required
-            className="w-full border p-3 rounded text-base bg-white text-gray-900"
+            className="w-full border p-3 rounded text-base bg-white/95 text-gray-900"
           >
             <option value="" disabled>
               Select an inquiry type
@@ -252,7 +252,7 @@ export default function ContactPage() {
         <div>
           <label
             htmlFor="message"
-            className="block font-medium mb-1 bg-blue/95 text-gray-900"
+            className="block font-medium mb-1 bg-white"
           >
             {form.category === "supplier"
               ? "Tell us about your capabilities"
@@ -271,7 +271,7 @@ export default function ContactPage() {
                   ? "Describe your offering..."
                   : "Project description, estimated quantities, timing or questions..."
             }
-            className="w-full border p-3 rounded text-base h-40"
+            className="w-full border p-3 rounded text-base h-40 bg-white/95 text-gray-900"
             required
             minLength={10}
             maxLength={5000}
