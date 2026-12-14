@@ -252,7 +252,7 @@ export default function ContactPage() {
         <div>
           <label
             htmlFor="message"
-            className="block font-medium mb-1 bg-white"
+            className="block font-medium mb-1 bg-gray"
           >
             {form.category === "supplier"
               ? "Tell us about your capabilities"
