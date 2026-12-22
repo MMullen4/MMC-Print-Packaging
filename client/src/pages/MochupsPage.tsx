@@ -5,8 +5,8 @@ export default function MockupsPage() {
   return (
     <main className="max-w-7xl mx-auto px-6 py-12">
       <SEO
-        title="3D Packaging Mockups | MMC Print & Packaging"
-        description="Visualize your custom packaging before production with interactive 3D packaging mockups from MMC Print & Packaging."
+        title="Interactive 3D Custom Packaging Mockups | MMC"
+        description="Visualize your custom packaging before production with interactive 3D packaging mockups to support design and project planning."
         path="/3d-mockups"
       />
 

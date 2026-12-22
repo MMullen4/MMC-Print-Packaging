@@ -5,8 +5,8 @@ export default function AboutPage() {
   return (
     <div className="relative px-4 py-8 sm:p-8 max-w-3xl mx-auto text-center">
       <SEO
-        title="About MMC Print & Packaging | Print & Packaging Expertise"
-        description="Learn about MMC Print & Packaging and our approach to helping businesses develop effective print marketing and packaging solutions."
+        title="About MMC | Print Marketing & Packaging Expertise"
+        description="With over 20 years of print and packaging experience, MMC helps businesses develop custom solutions that elevate their brands and support their growth."
         path="/about"
       />
       <div
@@ -18,18 +18,18 @@ export default function AboutPage() {
         alt="Matt Mullen"
         className="rounded-full w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-6"
       />
-      <h2 className="text-xl sm:text-2xl font-semibold mb-4">
+      <h1 className="text-xl sm:text-2xl font-semibold mb-4">
         About MMC Print & Packaging
-      </h2>
+      </h1>
       <p className="text-base sm:text-xl">
         Matt Mullen brings strategic insight and unmatched customer service to
         clients. With over 20 years of experience in print and packaging, MMC
         offers solutions that builds your brand & grows your sales.
       </p>
       <div className="mt-12 text-left">
-        <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-center">
+        <h2 className="text-xl sm:text-2xl font-semibold mb-4 text-center">
           Why use MMC?
-        </h3>
+        </h2>
         <p className="text-base sm:text-xl mb-4">
           We are about you - your goals - your needs - your brand.
         </p>

@@ -26,8 +26,8 @@ export default function InsightsPage() {
     <main className="max-w-7xl mx-auto px-6 py-12">
       {/* Header */}
       <SEO
-        title="Print & Packaging Insights | MMC Print & Packaging"
-        description="Explore print and packaging trends, production technology, industry developments and recent projects from MMC Print & Packaging."
+        title="Print & Packaging Industry Trends and Insights | MMC"
+        description="Explore the latest packaging trends, commercial printing technology, regulatory developments, production innovations and industry insights."
         path="/insights"
       />
       <section className="text-center mb-10">

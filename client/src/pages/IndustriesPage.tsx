@@ -145,8 +145,8 @@ export default function IndustriesPage() {
       {/* Header */}
       <section className="text-center mb-12">
         <SEO
-          title="Custom Print & Packaging Solutions by Industry | MMC"
-          description="Explore custom printing and packaging solutions for brands and businesses across a range of industries."
+          title="Custom Printing & Packaging by Industry | MMC"
+          description="Discover industry-specific printing, custom packaging, product labels and branded marketing solutions tailored to your business."
           path="/industries"
         />
         <h1 className="text-4xl md:text-5xl font-bold mb-5">

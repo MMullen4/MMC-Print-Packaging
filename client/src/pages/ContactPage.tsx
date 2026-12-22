@@ -68,8 +68,8 @@ export default function ContactPage() {
     <div className="relative px-4 py-8 sm:p-8 max-w-xl mx-auto">
 
       <SEO
-        title="Contact MMC Print & Packaging | Start Your Project"
-        description="Contact MMC Print & Packaging to discuss your next printing, packaging, label, display or large-format graphics project."
+        title="Request a Printing or Packaging Consultation | MMC"
+        description="Contact MMC Print & Packaging to discuss your custom packaging, commercial printing, labels, displays or branded merchandise project."
         path="/contact"
       />
 
@@ -86,9 +86,9 @@ export default function ContactPage() {
         className="w-full mb-6 rounded-lg shadow-lg"
       />
 
-      <h2 className="text-2xl sm:text-3xl font-semibold mb-3 text-center">
+      <h1 className="text-2xl sm:text-3xl font-semibold mb-3 text-center">
         Start Your Next Project
-      </h2>
+      </h1>
 
       <p className="text-center text-gray-600 mb-6">
         Tell us a little about your project. We'll help you

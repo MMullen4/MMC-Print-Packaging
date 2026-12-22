@@ -190,8 +190,8 @@ export default function ServicesPage() {
   return (
     <main className="max-w-7xl mx-auto px-6 py-12">
       <SEO
-        title="Printing & Packaging Services | MMC Print & Packaging"
-        description="Commercial printing, custom packaging, labels, signage, banners, promotional products and branded merchandise from MMC Print & Packaging."
+        title="Custom Packaging & Commercial Printing Services | MMC"
+        description="Explore custom folding cartons, specialty packaging, print marketing, labels, signage, promotional products and branded merchandise solutions."
         path="/services"
       />
 

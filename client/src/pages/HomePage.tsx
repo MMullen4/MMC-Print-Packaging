@@ -5,8 +5,8 @@ export default function HomePage() {
   return (
     <div className="relative px-4 py-8 sm:p-8 text-center">
       <SEO
-        title="MMC Print & Packaging | Printing & Packaging Solutions"
-        description="MMC Print & Packaging provides commercial printing, custom packaging, labels, marketing materials and large-format print solutions."
+        title="Custom Printing & Packaging Solutions | MMC"
+        description="Custom packaging, commercial printing, print marketing, labels, displays and branded merchandise solutions that help businesses build their brands."
         path="/"
       />
       <div
@@ -14,7 +14,7 @@ export default function HomePage() {
         style={{ backgroundImage: "url('/assets/specialty packaging.avif')" }}
       />
       <h1 className="text-2xl sm:text-4xl font-bold mb-4">
-        Elevate your brand through print & packaging solutions.
+        Custom Print & Packaging Solutions That Elevate Your Brand.
       </h1>
       <p className="text-base sm:text-lg max-w-xl mx-auto">
         We deliver premium print marketing and packaging solutions that build
