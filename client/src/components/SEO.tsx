@@ -11,7 +11,7 @@ type SEOProps = {
 const SITE_URL = "https://mmcprintpackaging.com";
 const SITE_NAME = "MMC Print & Packaging";
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
-const DEFAULT_IMAGE = "/assets/mmc-social.jpg";
+const DEFAULT_IMAGE = "/assets/mmc-social-hd.jpg";
 
 const organizationSchema = {
   "@type": "Organization",
